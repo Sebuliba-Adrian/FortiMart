@@ -1,0 +1,68 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: fortimart_db
+    command: --default-authentication-plugin=mysql_native_password
+    environment:
+      MYSQL_DATABASE: ${DB_NAME}
+      MYSQL_USER: ${DB_USER}
+      MYSQL_PASSWORD: ${DB_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${DB_ROOT_PASSWORD}
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "${DB_PORT}:3306"
+
+  wordpress:
+    image: wordpress:6.4-php8.2-apache
+    container_name: fortimart_wp
+    depends_on:
+      - db
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    ports:
+      - "${WP_PORT}:80"
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+      - ./docker/wp-init.sh:/usr/local/bin/wp-init.sh
+    entrypoint: ["/bin/bash", "-c", "wp-init.sh"]
+
+  wpcli:
+    image: wordpress:cli-php8.2
+    container_name: fortimart_wpcli
+    depends_on:
+      - db
+      - wordpress
+    environment:
+      WORDPRESS_DB_HOST: db:3306
+      WORDPRESS_DB_NAME: ${DB_NAME}
+      WORDPRESS_DB_USER: ${DB_USER}
+      WORDPRESS_DB_PASSWORD: ${DB_PASSWORD}
+    volumes:
+      - ./wp-content:/var/www/html/wp-content
+    working_dir: /var/www/html
+    entrypoint: ["/bin/sh", "-c", "sleep 20 && wp --allow-root core is-installed || exit 0; wp --allow-root theme activate fortimart-zero; wp --allow-root plugin activate secure-woo-core; wp --allow-root option update show_on_front page; wp --allow-root option update page_on_front $(wp --allow-root post list --post_type=page --pagename=home --format=ids); wp --allow-root post list --post_type=page --pagename=security --format=ids >/dev/null 2>&1 || wp --allow-root post create --post_type=page --post_title='Security' --post_status=publish --post_name='security'; exit 0"]
+
+  phpmyadmin:
+    image: phpmyadmin:5.2
+    container_name: fortimart_pma
+    depends_on:
+      - db
+    environment:
+      PMA_HOST: db
+      PMA_PORT: 3306
+    ports:
+      - "${PMA_PORT}:80"
+
+  mailhog:
+    image: mailhog/mailhog:v1.0.1
+    container_name: fortimart_mailhog
+    ports:
+      - "${MAILHOG_UI_PORT}:8025"
+      - "${MAILHOG_SMTP_PORT}:1025"
+
+volumes:
+  db_data:

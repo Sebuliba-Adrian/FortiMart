@@ -1,0 +1,24 @@
+# Environment files
+.env
+*.local
+
+# WordPress
+wp-content/uploads/
+wp-content/upgrade/
+wp-content/cache/
+wp-content/plugins/woocommerce/
+wp-content/plugins/akismet/
+wp-content/themes/twentytwenty*/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Logs
+*.log
