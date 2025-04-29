@@ -1,0 +1,227 @@
+/*
+Theme Name: FortiMart Zero Trust
+Theme URI: https://example.com
+Author: FortiMart Demo
+Author URI: https://example.com
+Description: Security-focused WooCommerce theme with bold marketing UI.
+Version: 0.1.0
+License: GPL-2.0+
+Text Domain: fortimart-zero
+*/
+
+:root {
+  --bg: #0f172a;
+  --bg-2: #111827;
+  --paper: #0b1220;
+  --accent: #f97316;
+  --accent-2: #22d3ee;
+  --text: #e5e7eb;
+  --muted: #94a3b8;
+  --card: rgba(255, 255, 255, 0.06);
+  --stroke: rgba(148, 163, 184, 0.2);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: "Manrope", "Segoe UI", sans-serif;
+  color: var(--text);
+  background: radial-gradient(1200px 600px at 80% -10%, rgba(34, 211, 238, 0.15), transparent 60%),
+              radial-gradient(900px 500px at -10% 20%, rgba(249, 115, 22, 0.2), transparent 60%),
+              linear-gradient(180deg, var(--bg), var(--bg-2));
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.skip-link {
+  position: absolute;
+  left: -999px;
+  top: auto;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.skip-link:focus {
+  left: 1rem;
+  top: 1rem;
+  width: auto;
+  height: auto;
+  padding: 0.5rem 0.75rem;
+  background: #fff;
+  color: #000;
+  z-index: 9999;
+}
+
+.navbar {
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--stroke);
+}
+
+.brand {
+  font-family: "Fraunces", "Georgia", serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.5px;
+}
+
+.hero {
+  padding: 6rem 0 4rem;
+}
+
+.hero-card {
+  background: linear-gradient(140deg, rgba(34, 211, 238, 0.15), rgba(249, 115, 22, 0.12));
+  border: 1px solid var(--stroke);
+  border-radius: 20px;
+  padding: 2rem;
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35);
+}
+
+.hero h1 {
+  font-family: "Fraunces", "Georgia", serif;
+  font-size: clamp(2.6rem, 5vw, 4rem);
+  line-height: 1.05;
+}
+
+.hero p {
+  color: var(--muted);
+  font-size: 1.1rem;
+}
+
+.badge-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  background: rgba(249, 115, 22, 0.15);
+  color: #ffd7b5;
+  border: 1px solid rgba(249, 115, 22, 0.4);
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  margin-bottom: 1rem;
+}
+
+.section-title {
+  font-family: "Fraunces", "Georgia", serif;
+  font-size: 2rem;
+}
+
+.feature-grid .card {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  color: var(--text);
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.feature-grid .card h5 {
+  font-family: "Fraunces", "Georgia", serif;
+}
+
+.stat-card {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 1rem 1.25rem;
+}
+
+.cta {
+  background: linear-gradient(135deg, rgba(249, 115, 22, 0.18), rgba(34, 211, 238, 0.18));
+  border: 1px solid var(--stroke);
+  border-radius: 18px;
+  padding: 2rem;
+}
+
+.security-grid .card {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 1.5rem;
+  height: 100%;
+}
+
+.security-hero {
+  padding: 4.5rem 0 3rem;
+}
+
+.trust-panel {
+  background: rgba(15, 23, 42, 0.7);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.product-hero {
+  padding: 3rem 0 2rem;
+  border-bottom: 1px solid var(--stroke);
+  margin-bottom: 2rem;
+}
+
+.product-hero h1 {
+  font-family: "Fraunces", "Georgia", serif;
+}
+
+footer {
+  border-top: 1px solid var(--stroke);
+  padding: 2rem 0;
+  color: var(--muted);
+}
+
+.woocommerce ul.products li.product {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 14px;
+  padding: 1rem;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.woocommerce ul.products li.product:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
+}
+
+.woocommerce ul.products li.product .price {
+  color: #a7f3d0;
+}
+
+.woocommerce div.product .summary {
+  background: var(--card);
+  border: 1px solid var(--stroke);
+  border-radius: 16px;
+  padding: 1.5rem;
+}
+
+.woocommerce a.button,
+.button-primary {
+  background: var(--accent);
+  border: none;
+  color: #111827;
+  border-radius: 999px;
+  padding: 0.6rem 1.25rem;
+  font-weight: 700;
+}
+
+.woocommerce a.button:hover,
+.button-primary:hover {
+  background: #fb923c;
+  color: #0b1220;
+}
+
+.fade-in {
+  animation: fadeInUp 0.8s ease both;
+}
+
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@media (max-width: 767px) {
+  .hero { padding: 4rem 0 3rem; }
+  .hero-card { padding: 1.5rem; }
+  .security-hero { padding: 3.5rem 0 2rem; }
+}
