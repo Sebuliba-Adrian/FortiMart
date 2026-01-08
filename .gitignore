@@ -22,3 +22,9 @@ Thumbs.db
 
 # Logs
 *.log
+
+# Claude
+.claude/
+
+# Interview notes (private)
+docs/interview-talking-points.md
